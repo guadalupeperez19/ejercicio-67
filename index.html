@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 67 - Argumentos de Entrada</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; }
+        input, button { padding: 8px 12px; margin-right: 6px; }
+        #mensaje-arg { margin-top: 14px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Ejercicio 67: Saludo con Parámetros (Nombre y Edad)</h1>
+    <input type="text" id="argNombre" placeholder="Nombre">
+    <input type="number" id="argEdad" placeholder="Edad">
+    <button id="btnProcesar">Ejecutar</button>
+    <p id="mensaje-arg"></p>
+
+    <script>
+        const argNombre = document.getElementById("argNombre");
+        const argEdad = document.getElementById("argEdad");
+        const mensajeArg = document.getElementById("mensaje-arg");
+
+        function procesarArgumentos(args) {
+            const [nombre, edad] = args;
+            if (!nombre || !edad) {
+                return { valido: false, texto: "Uso correcto: ingresa un nombre y una edad." };
+            }
+            return { valido: true, texto: `Hola ${nombre}, tienes ${edad} años.` };
+        }
+
+        document.getElementById("btnProcesar").addEventListener("click", () => {
+            const argumentos = [argNombre.value.trim(), argEdad.value.trim()].filter(Boolean);
+            const resultado = procesarArgumentos(argumentos);
+            mensajeArg.textContent = resultado.texto;
+            mensajeArg.style.color = resultado.valido ? "#15803d" : "#b91c1c";
+            console.log(resultado.texto);
+        });
+    </script>
+</body>
+</html>
